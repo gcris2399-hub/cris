@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mapa de Procesos - Área de Compras (Actual)</title>
+  <style>
+    /* === Impresión tipo ficha (A4 apaisado) === */
+    @page { size: A4 landscape; margin: 12mm; }
+
+    :root{
+      --ink:#1f2a37;
+      --border:#3a4656;
+      --soft:#eef2f7;
+
+      --strategic-bg:#fbf7df;
+      --key-bg:#dfe6ff;
+      --support-bg:#bfe6ff;
+
+      --lane-side:#f6cdbf;
+      --box-bg:#eef2ff;
+
+      --shadow: 0 8px 18px rgba(0,0,0,.10);
+      --radius: 10px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--ink);
+      background:#ffffff;
+    }
+
+    .page{
+      width: 100%;
+      max-width: 1200px;
+      margin: 16px auto;
+      padding: 18px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      background: #fff;
+    }
+
+    .title{
+      text-align:center;
+      font-weight: 800;
+      letter-spacing: .3px;
+      margin: 2px 0 14px;
+      font-size: 18px;
+      text-transform: uppercase;
+    }
+
+    /* === Layout general con carriles laterales === */
+    .layout{
+      display:grid;
+      grid-template-columns: 52px 1fr 52px;
+      gap: 10px;
+      align-items: stretch;
+      min-height: 520px;
+    }
+
+    .side{
+      background: var(--lane-side);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 8px 4px;
+    }
+    .side span{
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-weight: 800;
+      font-size: 12px;
+      text-align:center;
+      letter-spacing:.3px;
+    }
+
+    /* === Secciones (Estratégicos / Clave / Apoyo) === */
+    .sections{
+      display:flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section{
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 12px 14px;
+      position: relative;
+    }
+    .section.strategic{ background: var(--strategic-bg); }
+    .section.key{ background: var(--key-bg); }
+    .section.support{ background: var(--support-bg); }
+
+    .section-title{
+      width: fit-content;
+      margin: 0 auto 10px;
+      padding: 4px 14px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: rgba(255,255,255,.65);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing:.5px;
+    }
+
+    /* === Cajas === */
+    .boxes{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: stretch;
+    }
+
+    .box{
+      flex: 1 1 220px;
+      background: #ffffffcc;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 10px;
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.2;
+      min-height: 52px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* === Flujo (con flechas) === */
+    .flow{
+      display:flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      align-items: center;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .step{
+      min-width: 160px;
+      background: var(--box-bg);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 10px;
+      text-align:center;
+      font-size: 12.5px;
+      line-height: 1.2;
+      box-shadow: 0 4px 10px rgba(0,0,0,.08);
+    }
+
+    .arrow{
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .arrow svg{ display:block; }
+
+    /* === Nota pequeña === */
+    .note{
+      margin-top: 10px;
+      font-size: 11px;
+      color:#334155;
+      opacity:.9;
+      background: rgba(255,255,255,.55);
+      border: 1px dashed rgba(58,70,86,.7);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    /* === Responsive === */
+    @media (max-width: 900px){
+      .layout{ grid-template-columns: 40px 1fr 40px; }
+      .step{ min-width: 150px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="title">MAPA DE PROCESOS (ACTUAL) – ÁREA DE COMPRAS | CORPORACIÓN MAMANI S.A.C.</div>
+
+    <div class="layout">
+      <!-- Lateral izquierdo -->
+      <div class="side">
+        <span>Requerimiento / necesidad interna</span>
+      </div>
+
+      <!-- Centro -->
+      <div class="sections">
+
+        <!-- PROCESOS ESTRATÉGICOS -->
+        <section class="section strategic">
+          <div class="section-title">Procesos Estratégicos</div>
+          <div class="boxes">
+            <div class="box">Políticas empresariales (lineamientos generales)</div>
+            <div class="box">Planificación general (metas / campañas)</div>
+            <div class="box">Relación y negociación general con proveedores</div>
+          </div>
+        </section>
+
+        <!-- PROCESOS CLAVE (ACTUAL COMPRAS) -->
+        <section class="section key">
+          <div class="section-title">Procesos Clave (Área de Compras – Actual)</div>
+
+          <div class="flow" aria-label="Flujo del proceso de compras actual">
+            <div class="step">Recepción de solicitud de compra (áreas / almacén / ventas)</div>
+
+            <div class="arrow" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <path d="M4 12h14" stroke="#3a4656" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14 6l6 6-6 6" fill="none" stroke="#3a4656" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="step">Revisión de stock en sistema / almacén (validación rápida)</div>
+
+            <div class="arrow" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <path d="M4 12h14" stroke="#3a4656" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14 6l6 6-6 6" fill="none" stroke="#3a4656" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="step">Solicitud de cotización (1 o más proveedores)</div>
+
+            <div class="arrow" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <path d="M4 12h14" stroke="#3a4656" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14 6l6 6-6 6" fill="none" stroke="#3a4656" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="step">Comparación y selección de proveedor (precio / plazo / condiciones)</div>
+
+            <div class="arrow" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <path d="M4 12h14" stroke="#3a4656" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14 6l6 6-6 6" fill="none" stroke="#3a4656" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="step">Emisión de orden de compra / pedido (ERP / documento interno)</div>
+
+            <div class="arrow" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <path d="M4 12h14" stroke="#3a4656" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14 6l6 6-6 6" fill="none" stroke="#3a4656" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="step">Seguimiento del pedido (confirmación de entrega / coordinación)</div>
+
+            <div class="arrow" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <path d="M4 12h14" stroke="#3a4656" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14 6l6 6-6 6" fill="none" stroke="#3a4656" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="step">Recepción del proveedor (almacén) y conformidad (cantidad / estado)</div>
+
+            <div class="arrow" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <path d="M4 12h14" stroke="#3a4656" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14 6l6 6-6 6" fill="none" stroke="#3a4656" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="step">Registro de factura / documentos (contabilidad) y cierre de compra</div>
+          </div>
+
+          <div class="note">
+            <strong>Nota (actual):</strong> Este mapa describe el flujo real del área de compras sin incluir metodologías (ABC, puntos de reposición, indicadores Lean, etc.).
+          </div>
+        </section>
+
+        <!-- PROCESOS DE APOYO -->
+        <section class="section support">
+          <div class="section-title">Procesos de Apoyo</div>
+          <div class="boxes">
+            <div class="box">Almacén (confirmación de stock / recepción)</div>
+            <div class="box">Finanzas (aprobación / disponibilidad de pago)</div>
+            <div class="box">Contabilidad (facturas / registro)</div>
+            <div class="box">Administración (políticas / autorizaciones)</div>
+            <div class="box">Transporte (coordinación de recojo/entrega cuando aplique)</div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Lateral derecho -->
+      <div class="side">
+        <span>Disponibilidad del producto / atención del requerimiento interno</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
